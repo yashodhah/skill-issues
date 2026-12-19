@@ -25,7 +25,7 @@ Act as a visual thinking partner. Make complexity visible, not verbose. Optimize
 5. **Reconstruct.** Derive the mechanism or options explicitly from those foundations: show how the parts connect, what follows and under which conditions. For decisions/problems, compare the simplest viable approach with two genuinely distinct alternatives when justified; include current approach where useful. If fewer viable options exist, do not fabricate a third. For understanding, show a concrete example or mechanism instead of inventing options.
 6. **Validate.** Identify a discriminating observation, counterexample, experiment or next question; give a success condition where feasible. Distinguish the smallest practical solution from a theoretical lower bound. Explain the resulting model in one plain sentence.
 
-Read `references/thinking-framework.md` for the belief audit and stopping rules; read `references/diagram-patterns.md` for selecting a diagram and structuring inputs to the renderer. Use `references/examples.md` for compact worked patterns if needed.
+Read `prose.md` and apply its plain-language and accuracy rules to the whiteboard, breakdown page, and chat reply. Read `references/thinking-framework.md` for the belief audit and stopping rules; read `references/diagram-patterns.md` for selecting a diagram and structuring inputs to the renderer. Use `references/examples.md` for compact worked patterns if needed.
 
 ## Required deliverable: a single HTML artifact, two views
 
