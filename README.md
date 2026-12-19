@@ -6,7 +6,7 @@ A small collection of agent skills.
 
 | Skill | What it does |
 |---|---|
-| [`use-first-principles`](skills/use-first-principles) | Breaks a problem or decision into fundamentals (mechanisms, evidence, assumptions, constraints) and rebuilds it. Outputs a visual HTML whiteboard and a one-page breakdown. |
+| [`use-first-principles`](skills/use-first-principles) | Breaks problems into fundamentals. Creates a visual whiteboard and printable breakdown for one-off analyses or maintains a living system document with belief dependencies and a facts-and-assumptions table for each problem. |
 
 ## Install
 

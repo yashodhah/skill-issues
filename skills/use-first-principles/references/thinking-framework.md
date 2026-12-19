@@ -1,5 +1,14 @@
 # First-principles thinking checklist
 
+## Choose a technique
+
+| Technique | Use when | How to apply it |
+|---|---|---|
+| Foundation and belief map | A conclusion relies on several layers of claims. | Put the scoped first principles and binding constraints at the bottom. Connect each higher claim to its immediate supports, including other assumptions. Follow the same links upward to see what a changed premise affects. |
+| Facts and Assumptions table | A problem statement blends observations with explanations or predictions. | Write each consequential claim separately. Record its status, support, and the evidence that would resolve material uncertainty. |
+| Five Whys with causal branches | A recurring symptom has an unclear cause. | Ask why the symptom occurs and check support for each answer. Follow multiple plausible causes when the evidence allows them. Stop at a supported explanation, an evidence gap that needs a test, or the boundary of the problem. |
+| Rebuild and test | The goal is to explain a mechanism, choose an option, or design a solution. | Derive the proposed model from its supporting claims. Choose an observation, counterexample, or test that could change the result. |
+
 ## Classify claims by what is established
 
 | Status | Meaning |
