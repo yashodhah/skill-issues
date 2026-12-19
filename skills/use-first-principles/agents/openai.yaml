@@ -1,0 +1,14 @@
+interface:
+  display_name: First Principles
+  short_description: Break down and rebuild ideas with visual whiteboards
+  default_prompt: Use $first-principles to break this down into fundamentals and show
+    me a visual whiteboard and one-page breakdown.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

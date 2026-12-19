@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Principles</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f4ef;--paper:#fffefa;--ink:#242821;--muted:#62675e;--line:#d4d9d0;--accent:#245b83;--blue-bg:#edf4fa;--green:#2a704a;--green-bg:#eef7ef;--amber:#a05b14;--amber-bg:#fff4df;--red:#a13c35;--red-bg:#faeeec}
+@media(prefers-color-scheme:dark){:root{--bg:#171c1c;--paper:#202625;--ink:#eff3ee;--muted:#b5bfb7;--line:#4a5752;--accent:#b0d4f2;--blue-bg:#263943;--green:#9cdbb2;--green-bg:#233e30;--amber:#f4cd8c;--amber-bg:#45371f;--red:#ffc3bc;--red-bg:#462d2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:0 auto;padding:28px 22px 50px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,3.8vw,2.5rem);letter-spacing:-.04em;line-height:1.1}h2{font-size:1.12rem;letter-spacing:-.015em}h3{font-size:.97rem}small,.muted{color:var(--muted)}.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 15px;cursor:pointer}button:hover{background:var(--blue-bg)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}.tabs{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.tabs button[aria-selected=true]{border-color:var(--accent);background:var(--blue-bg);color:var(--accent);font-weight:700}.print-btn{margin-left:5px;font-size:.86rem;white-space:nowrap}.page{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,32px)}[hidden]{display:none!important}
+.board{display:grid;gap:24px}.goal{border-left:4px solid var(--accent);padding:13px 16px;background:var(--blue-bg);display:grid;gap:6px}.goal strong{font-size:clamp(1.08rem,2.5vw,1.45rem)}.diagram{display:grid;gap:11px;min-width:0}.diagram+.diagram{border-top:1px solid var(--line);padding-top:22px}.diagram-header{display:flex;gap:10px;align-items:baseline}.graph{position:relative;display:grid;gap:52px;padding:16px 1px;isolation:isolate}.graph svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}.node-row{display:flex;align-items:center;justify-content:space-evenly;gap:clamp(14px,4vw,56px)}.node{min-width:0;flex:0 1 210px;padding:11px 10px;text-align:center;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);overflow-wrap:anywhere;font-weight:650;position:relative;z-index:1}.node .detail{display:block;font-size:.8rem;font-weight:400;color:var(--muted);margin-top:4px}.node .status{display:inline-block;margin-top:5px;font-size:.66rem}.edge-label{font:12px system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:5;stroke-linejoin:round}.edge-path{stroke:var(--accent);fill:none;stroke-width:1.6}.edge-tip{fill:var(--accent)}.caption{font-size:.86rem;color:var(--muted)}.audit-note{display:block;white-space:normal}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}th,td{padding:8px 10px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{font-size:.79rem;font-weight:650;color:var(--muted)}.compare th:first-child{width:25%}.compare td:first-child{font-weight:650}.bar-list{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(80px,3fr) auto;gap:12px;align-items:center}.bar-track{background:var(--blue-bg);height:20px;border-radius:4px;overflow:hidden}.bar-fill{height:100%;background:var(--accent);border-radius:4px}.bar-value{font-variant-numeric:tabular-nums}
+.sheet{display:grid;gap:16px;max-width:850px;margin:auto}.sheet h2{border-bottom:1px solid var(--line);padding-bottom:5px}.sheet-section{display:grid;gap:7px;break-inside:avoid}.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.problem-lines{display:grid;gap:7px}.status{display:inline-block;border-radius:4px;padding:2px 6px;font-size:.74rem;font-weight:650;white-space:nowrap;color:var(--muted);background:var(--bg)}.status-fact,.status-given{color:var(--green);background:var(--green-bg)}.status-constraint,.status-inference,.status-preference{color:var(--accent);background:var(--blue-bg)}.status-assumption,.status-unknown{color:var(--amber);background:var(--amber-bg)}.status-disproven{color:var(--red);background:var(--red-bg)}.node-fact,.node-given{border-color:var(--green);background:var(--green-bg)}.node-assumption,.node-unknown{border-color:var(--amber);border-style:dashed;background:var(--amber-bg)}.node-constraint,.node-inference,.node-preference{border-color:var(--accent);background:var(--blue-bg)}.node-disproven{border-color:var(--red);background:var(--red-bg)}.beliefs th:nth-child(1){width:40%}.beliefs th:nth-child(2){width:25%}.beliefs td,.beliefs th{padding:6px 7px}.item-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}.item-list li{display:grid;gap:2px}.item-list .item-caption{color:var(--muted);font-size:.86rem}.audit{border-bottom:1px solid var(--line);padding:7px 0}.audit summary{font-weight:650;cursor:pointer}.audit dl{display:grid;grid-template-columns:minmax(80px,120px) 1fr;gap:5px 10px;margin:10px 0}.audit dt{font-weight:650;color:var(--muted)}.audit dd{margin:0}.audit-print{display:none}.test{border-left:3px solid var(--green);background:var(--green-bg);padding:12px 14px;display:grid;gap:6px}.sources{font-size:.81rem;color:var(--muted);overflow-wrap:anywhere}.sources ul{margin:4px 0 0;padding-left:18px}.sources a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.error{padding:20px;color:var(--red)}.sheet-title{display:grid;gap:5px}.sheet-title h1{font-size:1.55rem}
+@media(max-width:640px){main{padding:18px 10px 25px}header{display:grid;gap:14px;align-items:start}.page{padding:16px 12px}.node-row{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:9px;align-items:stretch}.node{padding:8px 4px;font-size:.83rem}.node .detail{font-size:.72rem}.graph{gap:48px}.graph .node-row.single-row{grid-template-columns:1fr;max-width:220px;width:100%;justify-self:center;gap:34px}.sheet-grid{grid-template-columns:1fr}.beliefs td,.beliefs th{font-size:.82rem;padding:6px 4px}.status{font-size:.7rem;white-space:normal}.edge-label{font-size:10px}.bar-row{grid-template-columns:minmax(70px,1fr) minmax(45px,2fr) auto;gap:8px}}
+@page{size:A4;margin:11mm}
+@media print{ :root{color-scheme:light;--ink:#1a201d;--muted:#454c46;--line:#bbb;--paper:#fff;--bg:#fff;--accent:#245b83;--blue-bg:#f0f4f8;--green:#205c37;--green-bg:#f3f8f3;--amber:#92500e;--amber-bg:#fff7e9;--red:#96362d;--red-bg:#fff6f6}body,main{background:white;margin:0;padding:0;font-size:10pt;line-height:1.25}header,#whiteboard,.screen-only{display:none!important}#breakdown,#breakdown[hidden]{display:grid!important} .page{border:0;padding:0;border-radius:0;max-width:none}.sheet{gap:8pt}.sheet-title h1, h1{font-size:17pt}.sheet h2{font-size:11pt;padding-bottom:2pt}.sheet-section,.problem-lines,.item-list{gap:3pt}.sheet-grid{grid-template-columns:1fr 1fr;gap:12pt}.beliefs th,.beliefs td{padding:3pt 4pt}.status{font-size:8pt;padding:1pt 3pt}.audit{display:none}.audit-print{display:grid;gap:3pt;font-size:9pt}.sources{font-size:8pt}.test{padding:6pt 8pt}.source-link{text-decoration:none}.sheet-section{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><div><p class="eyebrow" id="mode"></p><h1 id="title">First Principles</h1></div><nav class="tabs" role="tablist" aria-label="Views"><button id="tab-board" role="tab" type="button" aria-controls="whiteboard" aria-selected="true">Whiteboard</button><button id="tab-sheet" role="tab" type="button" aria-controls="breakdown" aria-selected="false" tabindex="-1">Breakdown</button><button class="print-btn" id="print" type="button">Print breakdown</button></nav></header>
+<section id="whiteboard" role="tabpanel" aria-labelledby="tab-board" class="page board"></section>
+<section id="breakdown" role="tabpanel" aria-labelledby="tab-sheet" class="page sheet" hidden></section>
+<noscript><p class="error">Enable JavaScript to view the standalone whiteboard.</p></noscript>
+</main>
+<script type="application/json" id="board-data">__FIRST_PRINCIPLES_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('board-data').textContent);
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag); if(cls)e.className=cls;if(text!==undefined&&text!==null)e.textContent=String(text);return e;};
+const svgel=(tag,attrs={})=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
+const put=(parent,...children)=>{children.forEach(child=>parent.append(child));return parent;};
+const modes={understand:"Understand",solve:"Solve",decide:"Decide"};
+const statusNames={fact:"Fact",given:"Given",constraint:"Constraint",preference:"Preference",assumption:"Assumption",inference:"Inference",unknown:"Unknown",disproven:"Disproven"};
+const status=s=>el('span','status status-'+s,statusNames[s]||s);
+const section=(name)=>put(el('section','sheet-section'),el('h2','',name));
+const textLine=(label,content)=>put(el('p'),el('strong','',label+' '),document.createTextNode(content));
+const testBox=()=>put(el('section','test'),el('h3','','Next validation'),el('p','',data.validation.action),textLine('Success:',data.validation.success));
+const beliefById=new Map(data.beliefs.map(x=>[x.id,x]));
+document.title=data.title+' — First Principles';
+$('title').textContent=data.title;
+$('mode').textContent=modes[data.mode]+' · First Principles';
+const board=$('whiteboard');
+put(board,put(el('div','goal'),el('div','eyebrow','Actual goal'),el('strong','',data.goal)));
+let graphNumber=0;
+const graphDrawers=[];
+function renderGraph(d,root){
+  const id='arrow-'+(++graphNumber);
+  const graph=el('div','graph');
+  graph.setAttribute('role','group');graph.setAttribute('aria-label',d.title+' relationship diagram');
+  const edges=svgel('svg',{class:'edges','aria-hidden':'true'});graph.append(edges);
+  const nodes=new Map();
+  d.rows.forEach(row=>{
+    const r=el('div','node-row'+(d.rows.length===1?' single-row':''));
+    r.style.setProperty('--cols',String(row.length));
+    row.forEach(n=>{const item=el('div','node'+(n.status?' node-'+n.status:''));item.append(el('div','',n.label));if(n.detail)item.append(el('span','detail',n.detail));if(n.status)item.append(status(n.status));nodes.set(n.id,item);r.append(item);});
+    graph.append(r);
+  });
+  function draw(){
+    const box=graph.getBoundingClientRect();if(!box.width||!box.height)return;
+    edges.setAttribute('viewBox','0 0 '+box.width+' '+box.height);edges.replaceChildren();
+    const marker=svgel('marker',{id,markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto',markerUnits:'userSpaceOnUse'});
+    marker.append(svgel('path',{d:'M0 0 L8 4 L0 8 z',class:'edge-tip'}));const defs=svgel('defs');defs.append(marker);edges.append(defs);
+    const rel=n=>{const q=n.getBoundingClientRect();return {x:q.left-box.left,y:q.top-box.top,w:q.width,h:q.height,cx:q.left-box.left+q.width/2,cy:q.top-box.top+q.height/2};};
+    d.edges.forEach(e=>{
+      const a=rel(nodes.get(e.from)),b=rel(nodes.get(e.to));let x1,y1,x2,y2,path,lx,ly,anchor='middle';
+      if(Math.abs(a.cy-b.cy)<8){
+        const s=Math.sign(b.cx-a.cx);x1=a.cx+s*a.w/2;y1=a.cy;x2=b.cx-s*(b.w/2+3);y2=b.cy;
+        path='M'+x1+' '+y1+' L'+x2+' '+y2;lx=(x1+x2)/2;ly=y1-7;
+      }else{
+        const s=Math.sign(b.cy-a.cy);x1=a.cx;y1=a.cy+s*a.h/2;x2=b.cx;y2=b.cy-s*(b.h/2+3);const middle=(y1+y2)/2;
+        path='M'+x1+' '+y1+' C'+x1+' '+middle+' '+x2+' '+middle+' '+x2+' '+y2;lx=(x1+x2)/2;ly=middle-5;if(Math.abs(x1-x2)<8){lx+=7;anchor='start';}
+      }
+      edges.append(svgel('path',{d:path,class:'edge-path','marker-end':'url(#'+id+')'}));
+      if(e.label){const label=svgel('text',{x:lx,y:ly,'text-anchor':anchor,class:'edge-label'});label.textContent=e.label;edges.append(label);}
+    });
+  }
+  root.append(graph);
+  const sr=el('ul','sr-only');d.edges.forEach(e=>sr.append(el('li','',nodes.get(e.from).textContent+' → '+nodes.get(e.to).textContent+(e.label?' ('+e.label+')':''))));root.append(sr);
+  graphDrawers.push(draw);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(graph);
+  requestAnimationFrame(draw);
+}
+function renderCompare(d,root){
+  const t=el('table','compare');const head=el('thead');const tr=el('tr');tr.append(el('th','','Criterion'));d.columns.forEach(c=>tr.append(el('th','',c)));head.append(tr);t.append(head);
+  const body=el('tbody');d.criteria.forEach(row=>{const r=el('tr');r.append(el('td','',row.label));row.values.forEach(v=>r.append(el('td','',v)));body.append(r);});t.append(body);root.append(put(el('div','table-wrap'),t));
+}
+function renderBars(d,root){
+  const max=Math.max(0,...d.items.map(x=>x.value));const list=el('div','bar-list');d.items.forEach(i=>{const track=el('div','bar-track');const fill=el('div','bar-fill');fill.style.width=(max?i.value/max*100:0)+'%';track.append(fill);track.setAttribute('aria-hidden','true');list.append(put(el('div','bar-row'),el('span','',i.label),track,el('strong','bar-value',i.value+' '+d.unit)));});root.append(list);
+}
+data.diagrams.forEach(d=>{const root=put(el('section','diagram'),el('h2','',d.title));if(d.type==='graph')renderGraph(d,root);else if(d.type==='compare')renderCompare(d,root);else renderBars(d,root);if(d.caption)root.append(el('p','caption',d.caption));board.append(root);});
+put(board,put(el('div','goal'),el('div','eyebrow','Reconstructed insight'),el('strong','',data.insight)),testBox());
+const sheet=$('breakdown');sheet.append(put(el('div','sheet-title'),el('div','eyebrow','One-page breakdown · '+modes[data.mode]),el('h1','',data.title)));
+const framing=section('Problem & outcome');put(framing,put(el('div','problem-lines'),textLine('Problem:',data.problem),textLine('Goal:',data.goal)));if(data.success)framing.append(textLine('Success:',data.success));sheet.append(framing);
+if(data.beliefs.length){
+  const ledger=section('Belief inventory');const t=el('table','beliefs');const header=put(el('tr'),el('th','','Claim'),el('th','','Status'),el('th','','Evidence / provenance'));t.append(put(el('thead'),header));const body=el('tbody');
+  data.beliefs.forEach(b=>{const claim=el('td');claim.append(el(b.status==='disproven'?'s':'span','',b.claim));body.append(put(el('tr'),claim,put(el('td'),status(b.status)),el('td','',b.evidence)));});t.append(body);ledger.append(t);sheet.append(ledger);
+}
+const group=el('div','sheet-grid');
+function listSection(name,items){
+  const r=section(name);const list=el('ul','item-list');
+  items.forEach(x=>{const li=put(el('li'),el('strong','',x.label),el('span','item-caption',x.detail));if(x.basis&&x.basis.length){li.append(el('span','item-caption','Basis: '+x.basis.map(ref=>beliefById.get(ref).claim).join('; ')));}list.append(li);});r.append(list);return r;
+}
+if(data.foundations.length)group.append(listSection('Foundations',data.foundations));
+if(data.options.length)group.append(listSection('Alternatives',data.options));
+if(group.childElementCount)sheet.append(group);
+if(data.audits.length){const audit=section('Assumption audit');const print=el('div','audit-print');
+  data.audits.forEach(a=>{const belief=beliefById.get(a.belief);const det=put(el('details','audit'),el('summary','',belief.claim));const dd=el('dl');
+    [['Evidence',a.evidence],['Origin',a.origin],['Incentives',a.incentives],['Falsifier',a.falsifier],['If false',a.counterfactual]].forEach(([q,v])=>put(dd,el('dt','',q),el('dd','',v)));det.append(dd);audit.append(det);
+    print.append(put(el('div'),el('strong','',belief.claim+' — '),document.createTextNode('Test: '+a.falsifier+'; if false: '+a.counterfactual)));
+  });audit.append(print);sheet.append(audit);}
+sheet.append(put(section('Reconstruction'),el('p','',data.insight)),testBox());
+if(data.sources&&data.sources.length){const sources=put(el('footer','sources'),el('strong','','Sources / context'));const list=el('ul');data.sources.forEach(s=>{const li=el('li');if(s.url){try{const url=new URL(s.url);if(['https:','http:'].includes(url.protocol)){const a=el('a','source-link',s.label);a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';li.append(a);}else li.append(el('span','',s.label));}catch{li.append(el('span','',s.label));}}else li.append(el('span','',s.label));list.append(li);});sources.append(list);sheet.append(sources);}
+function select(sheetActive){$('tab-board').setAttribute('aria-selected',String(!sheetActive));$('tab-sheet').setAttribute('aria-selected',String(sheetActive));$('tab-board').tabIndex=sheetActive?-1:0;$('tab-sheet').tabIndex=sheetActive?0:-1;board.hidden=sheetActive;sheet.hidden=!sheetActive;if(!sheetActive)requestAnimationFrame(()=>graphDrawers.forEach(f=>f()));}
+$('tab-board').addEventListener('click',()=>select(false));$('tab-sheet').addEventListener('click',()=>select(true));
+['tab-board','tab-sheet'].forEach(id=>$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const active=e.key==='Home'?false:e.key==='End'?true:id==='tab-board';select(active);$(active?'tab-sheet':'tab-board').focus();}}));
+$('print').addEventListener('click',()=>window.print());
+window.addEventListener('resize',()=>graphDrawers.forEach(f=>f()));
+</script>
+</body>
+</html>
